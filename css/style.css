@@ -253,9 +253,10 @@ section {
 }
 
 section {
+  --calculation: 1;
   & .list {
     & .item {
-      transform: translateX(100vw);
+      transform: translateX(calc(100vw * var(--calculation)));
       transition: 0.5s;
       opacity: 0;
 
@@ -265,6 +266,18 @@ section {
           transition: 0.5s;
           transition-delay: 0.3s;
         }
+        &::before{
+          content: "";
+          position: absolute;
+          background-color: #000;
+          height: 100px;
+          width: 100%;
+          top: 150%;
+          left: 50%;
+          border: 50%;
+          filter: blur(50px);
+          transform: translateX(-50%);
+        }
       }
 
       & .content {
@@ -272,7 +285,7 @@ section {
         h2,
         .description,
         .more {
-          transform: translateX(200px);
+          transform: translateX(calc(200px * var(--calculation)));
           transition: 0.7s;
           transition-delay: 0.3s;
         }
